@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azza (17th Birthday)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Subtle Paper Grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (Desktop) -->
+  <div id="customCursor" class="custom-cursor" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Fullscreen Canvas Layers -->
+  <canvas id="trailCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div id="floatingReactions" class="floating-reactions" aria-hidden="true"></div>
+
+  <!-- Top Editorial HUD & Music Widget -->
+  <header class="top-hud">
+    <div class="hud-brand">
+      <span class="hud-dot"></span>
+      <span class="mono-tag">EDITION // 17TH</span>
+    </div>
+
+    <aside id="vinylPlayer" class="vinyl-widget" aria-label="Music Player">
+      <div class="vinyl-capsule">
+        <button type="button" id="vinylToggleBtn" class="vinyl-disc-wrap" aria-label="Play or pause music">
+          <div class="vinyl-disc" id="vinylDisc">
+            <div class="vinyl-center-label"></div>
+          </div>
+        </button>
+        <div class="vinyl-info">
+          <span id="musicTitleText" class="vinyl-title">Birthday Track</span>
+        </div>
+        <div class="vinyl-controls">
+          <button type="button" id="playPauseBtn" class="ctrl-btn" aria-label="Play or pause">
+            <svg id="playIcon" class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pauseIcon" class="icon hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button type="button" id="muteBtn" class="ctrl-btn" aria-label="Mute or unmute">
+            <svg id="unmutedIcon" class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <svg id="mutedIcon" class="icon hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27l4.73 4.73H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <audio id="bgMusic" preload="auto" loop></audio>
+
+  <!-- ===================================================================
+       OPENING GATE
+       =================================================================== -->
+  <section id="introScreen" class="intro-screen" aria-label="Birthday Entry Check">
+    <div class="intro-card">
+      <div class="intro-meta">
+        <span class="mono-tag" id="introBadge">BIRTHDAY DISPATCH // OCT 14</span>
+        <span class="mono-tag">NO. 001</span>
+      </div>
+
+      <div class="intro-gift-illustration" aria-hidden="true">
+        <svg class="kawaii-gift-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="90" cy="162" rx="52" ry="7" fill="rgba(20, 20, 19, 0.1)"/>
+          <rect x="36" y="76" width="108" height="80" rx="12" fill="#E84A27" stroke="#141413" stroke-width="2.5"/>
+          <rect x="78" y="76" width="24" height="80" fill="#F4F1EA" stroke="#141413" stroke-width="2.5"/>
+          <circle cx="60" cy="116" r="4" fill="#141413"/>
+          <circle cx="120" cy="116" r="4" fill="#141413"/>
+          <path d="M84 125 Q90 131 96 125" stroke="#141413" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <g class="gift-lid-group">
+            <rect x="28" y="52" width="124" height="26" rx="8" fill="#E84A27" stroke="#141413" stroke-width="2.5"/>
+            <rect x="76" y="52" width="28" height="26" fill="#F4F1EA" stroke="#141413" stroke-width="2.5"/>
+            <path d="M86 52 C62 24, 44 40, 68 52 Z" fill="#F4F1EA" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M94 52 C118 24, 136 40, 112 52 Z" fill="#F4F1EA" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="90" cy="50" r="7" fill="#F4F1EA" stroke="#141413" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="intro-title">
+        <span class="serif-italic">A Special Edition</span><br>
+        <span id="introTitle">For Azza.</span>
+      </h1>
+      <p class="intro-question" id="introQuestion">Quick security check before we proceed. Today you are:</p>
+
+      <div class="intro-actions">
+        <button type="button" id="introYesBtn" class="btn btn-accent magnetic" data-cursor="ENTER">
+          Aging like fine wine
+        </button>
+        <button type="button" id="introNoBtn" class="btn btn-dodge">
+          Getting old
+        </button>
+      </div>
+      <p id="dodgeFeedback" class="dodge-feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MAIN EXPERIENCE
+       =================================================================== -->
+  <main id="mainApp" class="main-container main-hidden">
+
+    <!-- KINETIC MARQUEE -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HAPPY BIRTHDAY AZZA &bull; 17TH EDITION &bull; MAKE A WISH &bull; </span>
+        <span>HAPPY BIRTHDAY AZZA &bull; 17TH EDITION &bull; MAKE A WISH &bull; </span>
+      </div>
+    </div>
+
+    <!-- CHAPTER 01: INTERACTIVE CAKE -->
+    <section id="sceneCake" class="scene scene-cake reveal-on-scroll" aria-label="Interactive Birthday Cake">
+      <div class="scene-inner text-center">
+        <div class="chapter-tag mono-tag">01 // MAKE A WISH</div>
+
+        <h1 class="editorial-hero-title">
+          Happy Birthday,<br>
+          <span class="serif-italic accent-text" id="cakeRecipientName">Azza.</span>
+        </h1>
+
+        <p class="editorial-instruction" id="cakeInstructionText">
+          Swipe across the flames (or tap them) to blow out the candles.
+        </p>
+
+        <div id="candleToast" class="candle-toast" aria-live="polite"></div>
+
+        <!-- Editorial Risograph Cake Stage -->
+        <div class="grand-cake-stage" id="cakeStage" data-cursor="BLOW">
+          <canvas id="flameCanvas" class="flame-canvas" aria-label="Interactive Candle Flames"></canvas>
+
+          <svg class="kawaii-cake-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Pedestal -->
+            <ellipse cx="210" cy="316" rx="112" ry="14" fill="#EAE5DC" stroke="#141413" stroke-width="2.5"/>
+            <rect x="192" y="274" width="36" height="40" rx="6" fill="#FFFFFF" stroke="#141413" stroke-width="2.5"/>
+            <ellipse cx="210" cy="276" rx="164" ry="19" fill="#FFFFFF" stroke="#141413" stroke-width="2.5"/>
+
+            <!-- Bottom Tier (Terracotta / Vermilion) -->
+            <rect x="74" y="206" width="272" height="68" rx="16" fill="#E84A27" stroke="#141413" stroke-width="2.5"/>
+            <path d="M74 224 Q92 240 110 224 Q128 242 146 224 Q164 238 182 224 Q200 242 218 224 Q236 240 254 224 Q272 242 290 224 Q308 238 326 224 Q338 234 346 224 L346 206 L74 206 Z" fill="#F4F1EA" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="110" cy="254" r="4.5" fill="#F4F1EA"/>
+            <circle cx="160" cy="254" r="4.5" fill="#F3C65F"/>
+            <circle cx="210" cy="254" r="4.5" fill="#F4F1EA"/>
+            <circle cx="260" cy="254" r="4.5" fill="#F3C65F"/>
+            <circle cx="310" cy="254" r="4.5" fill="#F4F1EA"/>
+
+            <!-- Middle Tier (Warm Butter) -->
+            <rect x="104" y="142" width="212" height="64" rx="16" fill="#F3C65F" stroke="#141413" stroke-width="2.5"/>
+            <path d="M104 158 Q122 172 140 158 Q158 174 176 158 Q194 172 212 158 Q230 174 248 158 Q266 172 284 158 Q300 170 316 158 L316 142 L104 142 Z" fill="#FFFFFF" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/>
+            <g class="cake-face" id="cakeFace">
+              <circle cx="172" cy="182" r="4.5" fill="#141413"/>
+              <circle cx="248" cy="182" r="4.5" fill="#141413"/>
+              <ellipse cx="158" cy="189" rx="6" ry="3.5" fill="#E84A27" opacity="0.45"/>
+              <ellipse cx="262" cy="189" rx="6" ry="3.5" fill="#E84A27" opacity="0.45"/>
+              <path id="cakeMouth" d="M200 186 Q210 195 220 186" stroke="#141413" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Top Tier (Sage) -->
+            <rect x="136" y="84" width="148" height="58" rx="14" fill="#8FB996" stroke="#141413" stroke-width="2.5"/>
+            <path d="M136 100 Q154 112 172 100 Q190 114 208 100 Q226 112 244 100 Q262 112 284 100 L284 84 L136 84 Z" fill="#F4F1EA" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/>
+
+            <!-- 5 Candles -->
+            <g id="svgCandles">
+              <rect x="153" y="46" width="10" height="38" rx="3" fill="#E84A27" stroke="#141413" stroke-width="2"/>
+              <rect x="179" y="42" width="10" height="42" rx="3" fill="#F3C65F" stroke="#141413" stroke-width="2"/>
+              <rect x="205" y="38" width="10" height="46" rx="3" fill="#FFFFFF" stroke="#141413" stroke-width="2"/>
+              <rect x="231" y="42" width="10" height="42" rx="3" fill="#8FB996" stroke="#141413" stroke-width="2"/>
+              <rect x="257" y="46" width="10" height="38" rx="3" fill="#E84A27" stroke="#141413" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="cake-quick-actions">
+          <button type="button" id="turboFanBtn" class="btn btn-outline magnetic" data-cursor="BLOW">
+            Use the desk fan
+          </button>
+          <button type="button" id="relightBtn" class="btn btn-outline hidden magnetic">
+            Relight candles
+          </button>
+        </div>
+
+        <div id="wishBanner" class="wish-banner hidden" role="status">
+          <span class="mono-tag">STATUS // WISH RECORDED</span>
+          <h2 id="wishTitle" class="wish-title">Wish locked in.</h2>
+          <p id="wishText" class="wish-text"></p>
+          <div class="wish-actions">
+            <button type="button" id="goToGiftsBtn" class="btn btn-accent magnetic">
+              Open Gift Vault
+            </button>
+            <button type="button" id="extraConfettiBtn" class="btn btn-outline magnetic">
+              More Confetti
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: THE GIFT VAULT (PRANK + FUN) -->
+    <section id="sceneGifts" class="scene reveal-on-scroll" aria-label="The Gift Vault">
+      <div class="scene-inner text-center">
+        <div class="chapter-tag mono-tag">02 // THE GIFT VAULT</div>
+        <h2 id="giftsTitle" class="section-title">The Gift Vault</h2>
+        <p id="giftsSubtitle" class="section-subtitle"></p>
+
+        <div id="giftBoxesGrid" class="gift-boxes-grid">
+          <!-- Populated from CONFIG.gifts.items -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: THE NOTE -->
+    <section id="sceneCard" class="scene reveal-on-scroll" aria-label="Birthday Note">
+      <div class="scene-inner">
+        <div class="chapter-tag mono-tag text-center" style="display:block; margin-bottom:16px;">03 // PERSONAL NOTE</div>
+
+        <div class="greeting-letter-frame">
+          <div class="letter-top-decor">
+            <span class="mono-tag">TO: AZZA</span>
+            <span class="letter-vip-badge">CHAPTER 17</span>
+          </div>
+
+          <header class="card-header">
+            <h2 id="cardTitle" class="pop-card-title">Happy Birthday, Azza.</h2>
+            <p id="cardSubtitle" class="card-subtitle"></p>
+            <div class="card-divider-line" aria-hidden="true"></div>
+          </header>
+
+          <article id="cardBody" class="card-body">
+            <!-- Paragraphs injected from CONFIG -->
+          </article>
+
+          <footer class="card-footer">
+            <p id="cardSender" class="card-sender"></p>
+          </footer>
+
+          <div class="reaction-box">
+            <p class="reaction-prompt mono-tag">SEND A REACTION</p>
+            <div class="reaction-buttons">
+              <button type="button" class="react-btn" data-emoji="🥹" data-label="Wholesome">🥹 Wholesome</button>
+              <button type="button" class="react-btn" data-emoji="😂" data-label="Funny">😂 Funny</button>
+              <button type="button" class="react-btn" data-emoji="🙄" data-label="Prank Hater">🙄 Prank Hater</button>
+              <button type="button" class="react-btn" data-emoji="🙌" data-label="Respect">
+                🙌 Respect (<span id="hugCount">0</span>)
+              </button>
+            </div>
+            <p id="reactionStatus" class="reaction-status" aria-live="polite"></p>
+          </div>
+
+          <div class="card-cta-wrapper text-center">
+            <button type="button" id="goToBoothBtn" class="btn btn-accent magnetic" data-cursor="SNAP">
+              Open 17th Photo Booth
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: MACBOOK-STYLE PHOTO BOOTH -->
+    <section id="sceneBooth" class="scene reveal-on-scroll" aria-label="17th Birthday Photo Booth">
+      <div class="scene-inner text-center">
+        <div class="chapter-tag mono-tag">04 // PHOTO BOOTH</div>
+        <h2 id="boothTitle" class="section-title">17th Photo Booth</h2>
+        <p id="boothSubtitle" class="section-subtitle"></p>
+
+        <div class="booth-machine">
+          <!-- Viewfinder & Controls -->
+          <div class="booth-stage">
+            <div class="booth-viewfinder" id="boothViewfinder">
+              <video id="boothVideo" autoplay playsinline muted class="booth-video"></video>
+              <div id="boothPlaceholder" class="booth-placeholder">
+                <span class="mono-tag">CAMERA STANDBY</span>
+                <p>Click "Start Camera" to take a 3-shot birthday strip, or upload a photo.</p>
+                <div class="booth-start-actions">
+                  <button type="button" id="startCameraBtn" class="btn btn-accent magnetic">
+                    Start Camera
+                  </button>
+                  <label class="btn btn-outline" for="uploadPhotoInput">
+                    Upload Photo
+                  </label>
+                  <input type="file" id="uploadPhotoInput" accept="image/*" class="hidden">
+                </div>
+              </div>
+
+              <!-- Countdown & Shutter Flash -->
+              <div id="boothCountdown" class="booth-countdown hidden" aria-live="assertive">3</div>
+              <div id="boothFlash" class="booth-flash" aria-hidden="true"></div>
+              <div id="shotIndicator" class="shot-indicator hidden mono-tag">SHOT 1 / 3</div>
+            </div>
+
+            <!-- Filter & Frame Bar -->
+            <div class="booth-controls-panel">
+              <div class="booth-control-group">
+                <span class="mono-tag">FILTER</span>
+                <div class="chip-row" id="filterChips">
+                  <button type="button" class="chip-btn is-active" data-filter="none">Normal</button>
+                  <button type="button" class="chip-btn" data-filter="grayscale(100%) contrast(1.15)">B&amp;W</button>
+                  <button type="button" class="chip-btn" data-filter="sepia(55%) contrast(1.05) saturate(1.15)">Vintage</button>
+                  <button type="button" class="chip-btn" data-filter="contrast(1.2) saturate(1.35)">Pop</button>
+                  <button type="button" class="chip-btn" data-filter="hue-rotate(-14deg) saturate(1.25) brightness(1.04)">Warm Film</button>
+                </div>
+              </div>
+
+              <div class="booth-control-group">
+                <span class="mono-tag">FRAME</span>
+                <div class="chip-row" id="frameChips">
+                  <button type="button" class="chip-btn is-active" data-frame="cream">Archival Cream</button>
+                  <button type="button" class="chip-btn" data-frame="ink">Obsidian Ink</button>
+                  <button type="button" class="chip-btn" data-frame="vermilion">Vermilion 17</button>
+                  <button type="button" class="chip-btn" data-frame="butter">Butter Gold</button>
+                </div>
+              </div>
+
+              <div class="booth-shutter-row">
+                <button type="button" id="captureStripBtn" class="btn btn-accent magnetic" disabled data-cursor="SNAP">
+                  Take 3-Shot Strip
+                </button>
+                <button type="button" id="mirrorToggleBtn" class="btn btn-outline">
+                  Mirror: ON
+                </button>
+                <select id="cameraSelect" class="camera-select hidden" aria-label="Select camera">
+                  <option value="">Default Camera</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generated Photo Strip Output -->
+          <div class="booth-result-panel" id="boothResultPanel">
+            <span class="mono-tag">OUTPUT // 3-SHOT STRIP</span>
+            <canvas id="stripCanvas" class="strip-canvas" width="360" height="860"></canvas>
+            <div class="booth-result-actions">
+              <a id="downloadStripBtn" class="btn btn-accent disabled-link" download="azza-17th-photobooth.png">
+                Download Strip (.PNG)
+              </a>
+              <button type="button" id="resetBoothBtn" class="btn btn-outline">
+                Clear Strip
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-bottom-actions text-center">
+          <button type="button" id="backToTopBtn" class="btn btn-outline magnetic">
+            Back to Top
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
